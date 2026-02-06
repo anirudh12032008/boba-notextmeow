@@ -37,6 +37,26 @@ html, body {
 .gif.active {
   opacity: 1;
 }
+
+#b {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(3, 11, 246, 0.5);
+  border: 2px solid rgba(251, 255, 0, 0.6);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
 </style>
 </head>
 
@@ -44,6 +64,7 @@ html, body {
   <div class="viewer">
     <div class="gif active" id="gif"></div>
   </div>
+  <button id="b">⏸</button>
    <audio id="meow" hidden controls autoplay loop>
         <source src="meow.mp3" type="audio/mp3">
     </audio>
@@ -90,6 +111,19 @@ function next() {
 }
 
 gifDiv.style.backgroundImage = `url(${gifs[0]})`;
+
+const audio = document.getElementById("meow");
+const b = document.getElementById("b");
+
+b.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play();
+    b.textContent = "⏸";
+  } else {
+    audio.pause();
+    b.textContent = "▶";
+  }
+});
 setInterval(next, t);
 </script>
 </body>
