@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title></title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.gif {
+  position: absolute;
+  inset: 0;
+  /* background-size: cover; */
+  /* background-position: center; */
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.gif.active {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+  <div class="viewer">
+    <div class="gif active" id="gif"></div>
+  </div>
+   <audio id="meow" hidden controls autoplay loop>
+        <source src="meow.mp3" type="audio/mp3">
+    </audio>
+
+<script>
+const gifs = [
+    "https://media.tenor.com/mT9TBYf-FToAAAAm/good-morning-goodmorning.webp",
+    "https://media.tenor.com/xIPZV2uvv2AAAAAm/peach-goma-peach-and-goma.webp",
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExN242YmNmdjhmaTB1NWpldnZmMDE4ZHdtYmV1bWRncGFhYnBidHdzcCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/XJMcIByCVRMt2xSAml/giphy.webp",
+  "https://media.tenor.com/tEbr29Y-1jUAAAA1/wake-up-morning.webp",   
+  "https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif", 
+  "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",  
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHRiZ2VhcDYwMW9qenduMWJyeGF0ZnJhNXYxZmV5NjM5bjVybXIzdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/8I7a41uPPoFSU/giphy.webp",
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN242YmNmdjhmaTB1NWpldnZmMDE4ZHdtYmV1bWRncGFhYnBidHdzcCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/pzryvxGeykOxeC0fWb/200.webp",
+  "https://media.tenor.com/C3jcJKFgluUAAAA1/ramen-ramen-cat.webp",
+  "https://media.tenor.com/-E2dqWbhxgoAAAAm/cat-ruffles.webp",
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa201MWRxeGpqdGl5dDV4MWs3cTZldjVqdDh6Z3JoazVndWhndmYwYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ebITvSXYKNvRm/200.webp",
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa201MWRxeGpqdGl5dDV4MWs3cTZldjVqdDh6Z3JoazVndWhndmYwYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vFtWp05vBYnMQ/200.webp",
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGJ4azdydTh5ZWozeHUyeTh6YWN5cmM4NWU2Z253d2htZXV2bXFzZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/GN857YcdvXZYc/giphy.webp",
+  "https://media.tenor.com/VW8CxXOx090AAAAM/siblingsfighting.gif",
+  "https://media.tenor.com/YzNBMOWfKKYAAAAM/cat.gif",
+  "https://media.tenor.com/NbVaQf8_j4gAAAAM/cat-cat-jumping.gif",
+  "https://media.tenor.com/rNCdBEqBKjoAAAAM/sad-cat.gif",
+  "https://media.tenor.com/5c9RaitzJmAAAAAM/cat-sleeping.gif",
+  "https://media.tenor.com/lE6NIWFAvmQAAAAm/dark-moon.webp"
+
+];
+
+const t = 3500; 
+
+let index = 0;
+const gifDiv = document.getElementById("gif");
+
+function next() {
+  gifDiv.classList.remove("active");
+
+  setTimeout(() => {
+    index = (index + 1) % gifs.length;
+    gifDiv.style.backgroundImage = `url(${gifs[index]})`;
+    gifDiv.classList.add("active");
+  }, 1200); 
+}
+
+gifDiv.style.backgroundImage = `url(${gifs[0]})`;
+setInterval(next, t);
+</script>
+</body>
+</html>
